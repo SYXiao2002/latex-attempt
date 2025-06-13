@@ -1,0 +1,89 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{fontspec}    % 支持字体设置，XeLaTeX必备
+\usepackage{xeCJK}       % 支持中文
+
+% 设置英文字体（可选）
+\setmainfont{Times New Roman}
+
+% 设置中文字体（请根据系统安装字体修改）
+% \setCJKmainfont{SimSun}  % 宋体，也可以用“Microsoft YaHei”等
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+\pgfplotsset{compat=1.18}
+\title{Principles of fNIRS}
+\author{沈逸潇}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Absorbance（吸光度）}
+
+\subsection{Measurement}
+
+
+吸光度 \(A\) 是通过测量入射光强度 \(I_{in}\) 和透射光强度 \(I_{out}\) 计算得到的，定义为：
+
+\[
+A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)
+\]
+
+其中：
+
+\begin{itemize}
+	\item \(A\)：Absorbance, no unit
+	\item \(I_{in}\)：Intensity of incident light
+	\item \(I_{out}\): Intensity of transmitted light
+\end{itemize}
+
+
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}
+		\begin{axis}[
+			xlabel={$\frac{I_{out}}{I_{in}}$},
+			ylabel={$A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)$},
+			domain=0.01:1,
+			samples=100,
+			axis lines=middle,
+			enlargelimits=false,
+			grid=both,
+			minor tick num=1,
+			xmin=0, xmax=1,
+			clip=false,
+		]
+			\addplot[red, thick] {-ln(x)};
+		\end{axis}
+	\end{tikzpicture}
+	\label{fig:neg_log_plot}
+	\caption{Plot of \(A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)\). 如果全透，则$I_{in}=I_{out}$, 因此$A=-log_{10}(1)=0$; 如果越不透(吸光越强)，则$A$越大。}
+\end{figure}
+
+
+\newpage
+
+\subsection{Definition: Bee-Lambert Law, BLL}
+
+BLL描述了物质对光的吸收程度与浓度和光程长度的关系
+
+\[
+A = \varepsilon \cdot c \cdot l
+\]
+
+其中：
+
+\begin{itemize}
+	\item \(A\)：Absorbance, no unit
+	\item \(\varepsilon\)：摩尔吸光系数（Molar absorptivity），单位为 \(\mathrm{L \cdot mol^{-1} \cdot cm^{-1}}\)
+	\item \(c\)：溶液浓度 (Concentration)，单位为 \(\mathrm{mol \cdot L^{-1}}\)
+	\item \(l\)：光程长度，单位为 \(\mathrm{cm}\)
+\end{itemize}
+
+
+
+
+
+
+\end{document}
