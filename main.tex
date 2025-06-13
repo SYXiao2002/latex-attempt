@@ -1,7 +1,14 @@
 \documentclass[12pt, a4paper]{article}
+\usepackage[
+	top=1.5cm,
+	bottom=1.5cm,
+	left=3cm,
+	right=3cm
+]{geometry}
 \usepackage{fontspec}    % 支持字体设置，XeLaTeX必备
 \usepackage{xeCJK}       % 支持中文
-
+\usepackage{essay}
+\usepackage{amsmath}
 % 设置英文字体（可选）
 \setmainfont{Times New Roman}
 
@@ -20,70 +27,213 @@
 
 \section{Absorbance（吸光度）}
 
-\subsection{Measurement}
+	\subsection{Measurement}
 
 
-吸光度 \(A\) 是通过测量入射光强度 \(I_{in}\) 和透射光强度 \(I_{out}\) 计算得到的，定义为：
+		吸光度 \(A\) 是通过测量入射光强度 \(I_{in}\) 和透射光强度 \(I_{out}\) 计算得到的，也可称为光密度(Optical Density, OD)。定义为：
 
-\[
-A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)
-\]
+		\[
+		A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)
+		\]
 
-其中：
+		其中：
 
-\begin{itemize}
-	\item \(A\)：Absorbance, no unit
-	\item \(I_{in}\)：Intensity of incident light
-	\item \(I_{out}\): Intensity of transmitted light
-\end{itemize}
-
-
-
-\begin{figure}[htbp]
-	\centering
-	\begin{tikzpicture}
-		\begin{axis}[
-			xlabel={$\frac{I_{out}}{I_{in}}$},
-			ylabel={$A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)$},
-			domain=0.01:1,
-			samples=100,
-			axis lines=middle,
-			enlargelimits=false,
-			grid=both,
-			minor tick num=1,
-			xmin=0, xmax=1,
-			clip=false,
-		]
-			\addplot[red, thick] {-ln(x)};
-		\end{axis}
-	\end{tikzpicture}
-	\label{fig:neg_log_plot}
-	\caption{Plot of \(A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)\). 如果全透，则$I_{in}=I_{out}$, 因此$A=-log_{10}(1)=0$; 如果越不透(吸光越强)，则$A$越大。}
-\end{figure}
-
-
-\newpage
-
-\subsection{Definition: Bee-Lambert Law, BLL}
-
-BLL描述了物质对光的吸收程度与浓度和光程长度的关系
-
-\[
-A = \varepsilon \cdot c \cdot l
-\]
-
-其中：
-
-\begin{itemize}
-	\item \(A\)：Absorbance, no unit
-	\item \(\varepsilon\)：摩尔吸光系数（Molar absorptivity），单位为 \(\mathrm{L \cdot mol^{-1} \cdot cm^{-1}}\)
-	\item \(c\)：溶液浓度 (Concentration)，单位为 \(\mathrm{mol \cdot L^{-1}}\)
-	\item \(l\)：光程长度，单位为 \(\mathrm{cm}\)
-\end{itemize}
+		\begin{itemize}
+			\item \(A\)：Absorbance, no unit
+			\item \(I_{in}\)：Intensity of incident light
+			\item \(I_{out}\): Intensity of transmitted light
+		\end{itemize}
 
 
 
+		\begin{figure}[htbp]
+			\centering
+			\begin{tikzpicture}
+				\begin{axis}[
+					xlabel={$\frac{I_{out}}{I_{in}}$},
+					ylabel={$A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)$},
+					domain=0.01:1,
+					samples=100,
+					axis lines=middle,
+					enlargelimits=false,
+					grid=both,
+					minor tick num=1,
+					xmin=0, xmax=1,
+					clip=false,
+				]
+					\addplot[red, thick] {-ln(x)};
+				\end{axis}
+			\end{tikzpicture}
+			\caption{Plot of \(A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)\). }
+			\label{fig:neg_log_plot}
+		\end{figure}
 
+
+		\begin{tcolorbox}[myquestion]
+			\textbf{判断题: } 
+			\begin{enumerate}
+				\item 如果全透，则$I_{in}=I_{out}$, 因此$A=-log_{10}(1)=0$?
+				\item 如果越不透(吸光越强)，则$A$越大?
+			\end{enumerate}
+		\end{tcolorbox}
+
+	\newpage
+
+	\subsection{Definition: Bee-Lambert Law, BLL}
+
+		BLL可描述n种物质对某一连续光 （波长 $\lambda$ 恒定） 的吸收程度，定义为
+
+		\[
+		A(\lambda) = \sum_{i=1}^{n} \varepsilon_i(\lambda) \cdot c_i \cdot l
+		\]
+
+		其中：
+
+		\begin{itemize}
+			\item \(A(\lambda)\)：对波长 \(\lambda\) 光的吸光度（Absorbance），无单位
+			\item \(n\)：溶液中吸光物质的种类数
+			\item \(\varepsilon_i(\lambda)\)：第 \(i\) 种物质对波长 \(\lambda\) 光的摩尔吸光系数（Molar absorptivity），单位为 \(\mathrm{L \cdot mol^{-1} \cdot cm^{-1}}\)
+			\item \(c_i\)：第 \(i\) 种物质的浓度，单位为 \(\mathrm{mol \cdot L^{-1}}\)
+			\item \(l\)：光程长度（即光穿过溶液的路径长度），单位为 \(\mathrm{cm}\)
+		\end{itemize}
+
+
+
+		\begin{tcolorbox}[myquestion]
+			\textbf{题目:}
+			某溶液中含有两种吸光物质 A 和 B，光程长度为 \(l = 1.0\ \mathrm{cm}\)。在波长 \(\lambda = 600\,\mathrm{nm}\) 下，测得总吸光度为 \(A = 0.85\)。摩尔吸收系数分别为：
+
+			\[
+			\varepsilon_A = 150\ \mathrm{L/(mol \cdot cm)}, \quad
+			\varepsilon_B = 300\ \mathrm{L/(mol \cdot cm)}.
+			\]
+
+			已知物质 B 浓度 \(c_B = 0.002\,\mathrm{mol/L}\)，求物质 A 的浓度 \(c_A\)。
+
+			\medskip
+
+			（假设吸光度满足 Beer--Lambert 定律且各组分吸收线性叠加）
+
+			\bigskip
+
+			\textbf{解}：
+			根据BLL（n种物质）：
+
+			\[
+			A(\lambda) = \sum_{i=1}^{n} \varepsilon_i(\lambda) \cdot c_i \cdot l
+			\]
+
+			代入已知量：
+
+			\[
+			A = \varepsilon_A c_A l + \varepsilon_B c_B l,
+			\]
+
+			\[
+			0.85 = 150 \times c_A \times 1.0 + 300 \times 0.002 \times 1.0,
+			\]
+
+			得：
+
+			\[
+			c_A = \frac{0.85 - 0.6}{150} = \frac{0.25}{150} = 0.00167\ \mathrm{mol/L}.
+			\]
+
+		\end{tcolorbox}
+
+
+	\newpage
+	\subsection{Extension: Modified Bee-Lambert Law, MBLL}
+		在BLL基础上，针对生物组织中的光散射和吸收现象进行修正后，用来计算组织中某种物质浓度变化
+
+		\[
+		A(\lambda)_{now} - A(\lambda)_{initial} =  \Delta A(\lambda) = \sum_{i=1}^{n} \varepsilon_i(\lambda) \cdot \Delta c_i \cdot l \cdot \mathrm{DPF}
+		\]
+
+		其中：
+
+		\begin{itemize}
+			\item \(\Delta A(\lambda)\)：吸光度变化（Change in absorbance），是当前测得的吸光度减去初始时刻测的
+			\item \(\Delta c_i\)：第 \(i\) 种物质浓度变化（Concentration change），单位为 \(\mathrm{mol \cdot L^{-1}}\)
+			\item \(\mathrm{DPF}\)：差分路径因子（Differential pathlength factor），无量纲
+		\end{itemize}
+
+
+		\begin{tcolorbox}[myquestion]
+			\textbf{题目：}
+			已知fNIRS 中某通道某波长的入射光强 $I_{in}$ = 1800，且初始时刻测得的光强 $I_{initial} = 500$。 现在，某时刻测得的光强为 $I = 300$，求吸光度变化 $\Delta A$。
+
+
+
+			\bigskip
+
+			\textbf{解}：
+
+
+			初始时刻吸光度:
+
+			\[
+			A_{initial} = -\log_{10} \left( \frac{500}{1800} \right) = -\log_{10}(0.28) \approx 0.55
+			\]
+
+			当前吸光度：
+			\[
+			A = -\log_{10} \left( \frac{300}{1800} \right) = -\log_{10}(0.17) \approx 0.77
+			\]
+
+			变化值：
+			\[
+			\Delta A = A - A_{initial} = 0.77-0.55=0.22
+			\]
+		\end{tcolorbox}
+
+
+		\begin{tcolorbox}[myquestion]
+
+			\textbf{题目：}
+			在 fNIRS 中，测得两种波长的吸光度变化（相对于初始时刻）为：
+			\[
+			\Delta A_1 = 0.12,\quad \Delta A_2 = 0.09
+			\]
+
+			摩尔吸收系数表如下：
+
+			\begin{center}
+				\begin{tabular}{c|cc}
+					波长 & $\varepsilon_{\mathrm{HbO}_2}$ & $\varepsilon_{\mathrm{HbR}}$ \\
+					\hline
+					$\lambda_1$ & 1.5 & 3.8 \\
+					$\lambda_2$ & 3.1 & 1.9 \\
+				\end{tabular}
+			\end{center}
+
+			修正后的光程长度 $L = l * DPF =3.2\ \mathrm{cm}$。求 $\Delta[\mathrm{HbO}_2],\ \Delta[\mathrm{HbR}]$。
+			\newpage
+
+			\bigskip
+
+			\textbf{解：}
+			根据MBLL, 
+			\[
+				\Delta A(\lambda) = \sum_{i=1}^{n} \varepsilon_i(\lambda) \cdot \Delta c_i \cdot l \cdot \mathrm{DPF}
+			\]
+
+			假设在这整一段光程中只有$\mathrm{HbO}_2$和$\mathrm{HbR}$两种物质浓度发生了变化：
+			\[
+				\begin{cases}
+					0.12 = 1.5 \cdot \Delta[\mathrm{HbO}_2] \cdot 3.2 + 3.8 \cdot \Delta[\mathrm{HbR}] \cdot 3.2 \\
+					0.09 = 3.1 \cdot \Delta[\mathrm{HbO}_2] \cdot 3.2 + 1.9 \cdot \Delta[\mathrm{HbR}] \cdot 3.2 \\
+				\end{cases}
+			\]
+			
+			解该线性方程组得：
+			\[
+				\begin{cases}
+					\Delta[\mathrm{HbO}_2] \approx 0.0014\ \mathrm{mol/L} \\
+					\Delta[\mathrm{HbR}] \approx 0.0073\ \mathrm{mol/L} \\
+				\end{cases}
+			\]
+		\end{tcolorbox}
 
 
 \end{document}
