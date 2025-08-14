@@ -33,7 +33,7 @@
 		吸光度 \(A\) 是通过测量入射光强度 \(I_{in}\) 和透射光强度 \(I_{out}\) 计算得到的，也可称为光密度(Optical Density, OD)。定义为：
 
 		\[
-		A = -\log_{10}\left(\frac{I_{out}}{I_{in}}\right)
+		A(\lambda) = -\log_{10}\left(\frac{I_{out}(\lambda)}{I_{in(\lambda)}}\right)
 		\]
 
 		其中：
@@ -87,12 +87,17 @@
 		A(\lambda) = \sum_{i=1}^{n} \varepsilon_i(\lambda) \cdot c_i \cdot l
 		\]
 
+		\[
+		\varepsilon_i(\lambda) = ln(10) \cdot  \alpha_i(\lambda)    
+		\]
+
 		其中：
 
 		\begin{itemize}
 			\item \(A(\lambda)\)：对波长 \(\lambda\) 光的吸光度（Absorbance），无单位
 			\item \(n\)：溶液中吸光物质的种类数
-			\item \(\varepsilon_i(\lambda)\)：第 \(i\) 种物质对波长 \(\lambda\) 光的摩尔吸光系数（Molar absorptivity），单位为 \(\mathrm{L \cdot mol^{-1} \cdot cm^{-1}}\)
+			\item \(\varepsilon_i(\lambda)\)：第 \(i\) 种物质对波长 \(\lambda\) 光的摩尔吸收系数（Molar Absorption Coefficients），单位为 \(\mathrm{L \cdot mol^{-1} \cdot cm^{-1}}\)。
+			\item \(\alpha_i(\lambda)\): 摩尔消光系数（Molar Extinction Coefficient）
 			\item \(c_i\)：第 \(i\) 种物质的浓度，单位为 \(\mathrm{mol \cdot L^{-1}}\)
 			\item \(l\)：光程长度（即光穿过溶液的路径长度），单位为 \(\mathrm{cm}\)
 		\end{itemize}
@@ -101,7 +106,7 @@
 
 		\begin{tcolorbox}[myquestion]
 			\textbf{题目:}
-			某溶液中含有两种吸光物质 A 和 B，光程长度为 \(l = 1.0\ \mathrm{cm}\)。在波长 \(\lambda = 600\,\mathrm{nm}\) 下，测得总吸光度为 \(A = 0.85\)。摩尔吸收系数分别为：
+			某溶液中含有两种吸光物质 A 和 B，光程长度为 \(l = 1.0\ \mathrm{cm}\)。在波长 \(\lambda = 600\,\mathrm{nm}\) 下，测得总吸光度为 \(A = 0.85\)。摩尔消光系数分别为：
 
 			\[
 			\varepsilon_A = 150\ \mathrm{L/(mol \cdot cm)}, \quad
@@ -196,7 +201,7 @@
 			\Delta A_1 = 0.12,\quad \Delta A_2 = 0.09
 			\]
 
-			摩尔吸收系数表如下：
+			摩尔消光系数表如下：
 
 			\begin{center}
 				\begin{tabular}{c|cc}
@@ -235,5 +240,14 @@
 			\]
 		\end{tcolorbox}
 
+\newpage
+\section{单位转化}
+\[
+1 mmol/L * mm = \frac{1 mmol/L * mm}{30mm * 6} = \frac{1000}{180}\mu mol/L \approx 5.56 \mu mol/L
+\]
+
+\[
+1 mmol/L * cm = \frac{1 mmol/L * 10mm}{30mm * 6} = \frac{10000}{180}\mu mol/L \approx 55.6 \mu mol/L
+\]
 
 \end{document}
